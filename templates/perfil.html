@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | PhishGuard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .topbar {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+}
+.topbar {
+    min-height: 65px;
+}
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #090e1a;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+        }
+
+        /* BARRA SUPERIOR - PADRÃO DA PÁGINA INICIAL */
+
+        .topbar .voltar {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .topbar .voltar:hover {
+            color: #7dd3fc;
+        }
+
+        /* CONTEÚDO DO PERFIL */
+
+        .perfil-container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 45px auto 75px;
+            padding: 0 24px;
+        }
+
+        .titulo-pagina {
+            font-size: 30px;
+            margin: 0 0 10px;
+            color: #ffffff;
+        }
+
+        .subtitulo {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* CABEÇALHO COM DEGRADÊ AZUL */
+
+        .perfil-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 32px;
+            margin-bottom: 25px;
+            background: linear-gradient(110deg, #102d47, #111827);
+            border: 1px solid #285070;
+            border-radius: 18px;
+        }
+
+        .avatar {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .perfil-header h2 {
+            font-size: 24px;
+            margin: 0 0 8px;
+            color: white;
+        }
+
+        .perfil-header p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+
+        .perfil-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .perfil-card {
+            background: #111827;
+            border: 1px solid #203b55;
+            border-radius: 16px;
+            padding: 28px;
+            min-width: 0;
+            transition: border-color 0.2s ease;
+        }
+
+        .perfil-card:hover {
+            border-color: #345b7c;
+        }
+
+        .perfil-card h3 {
+            color: #38bdf8;
+            font-size: 19px;
+            margin: 0 0 14px;
+        }
+
+        .descricao {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 24px;
+        }
+
+        /* CAMPOS */
+
+        .perfil-container .campo,
+        .modal-perfil .campo {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .perfil-container .campo label,
+        .modal-perfil .campo label {
+            display: block;
+            margin-bottom: 9px;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .perfil-container .campo input,
+        .modal-perfil .campo input {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 45px;
+            padding: 0 14px;
+            margin: 0;
+            background: #090e1a;
+            color: #f8fafc;
+            border: 1px solid #29435c;
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            box-shadow: none;
+        }
+
+        .perfil-container .campo input:focus,
+        .modal-perfil .campo input:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+
+        .perfil-container .campo input[readonly] {
+            color: #cbd5e1;
+            cursor: default;
+        }
+
+        /* BOTÕES */
+
+        .perfil-container .botao,
+        .modal-perfil .botao {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-height: 43px;
+            padding: 11px 20px;
+            background: #0284c7;
+            color: white;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+            cursor: pointer;
+            box-shadow: none;
+            transition: background 0.2s ease;
+        }
+
+        .perfil-container .botao:hover,
+        .modal-perfil .botao:hover {
+            background: #0369a1;
+        }
+
+        .modal-perfil .botao-secundario {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        .modal-perfil .botao-secundario:hover {
+            background: #334155;
+        }
+
+        /* ESTATÍSTICAS */
+
+        .estatistica {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid #243449;
+        }
+
+        .estatistica:last-child {
+            border-bottom: none;
+        }
+
+        .estatistica span {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .estatistica strong {
+            color: #38bdf8;
+            font-size: 20px;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .aviso {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        /* MENSAGENS */
+
+        .mensagem {
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            background: #172b40;
+            border: 1px solid #38bdf8;
+            color: #e0f2fe;
+            font-size: 14px;
+        }
+
+        /* JANELAS DE EDIÇÃO */
+
+        .modal-perfil {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-perfil.ativo {
+            display: flex;
+        }
+
+        .modal-perfil .modal-conteudo {
+            position: relative;
+            display: block;
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            background: #111827;
+            border: 1px solid #29435c;
+            border-radius: 18px;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-perfil .modal-conteudo h2 {
+            margin: 0 45px 12px 0;
+            color: #38bdf8;
+            font-size: 23px;
+            line-height: 1.3;
+        }
+
+        .modal-perfil .modal-conteudo > p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 25px;
+        }
+
+        /* BOTÃO X PEQUENO */
+
+        .modal-perfil .fechar-modal {
+            position: absolute;
+            top: 17px;
+            right: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            min-height: 32px;
+            max-width: 32px;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            color: #94a3b8;
+            border: none;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1;
+            box-shadow: none;
+            cursor: pointer;
+        }
+
+        .modal-perfil .fechar-modal:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .modal-perfil .modal-conteudo form {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .acoes-modal {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 750px) {
+            .perfil-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .perfil-container {
+                margin-top: 28px;
+                padding: 0 16px;
+            }
+
+            .perfil-header {
+                padding: 22px;
+            }
+
+            .perfil-card {
+                padding: 22px;
+            }
+
+            .titulo-pagina {
+                font-size: 25px;
+            }
+
+            .modal-perfil .modal-conteudo {
+                padding: 26px 22px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .topbar .voltar {
+                font-size: 12px;
+            }
+
+            .avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 25px;
+            }
+
+            .perfil-header h2 {
+                font-size: 20px;
+            }
+
+            .acoes-modal .botao {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'topbar.html' %}
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="perfil-container">
+
+        <h1 class="titulo-pagina">
+            Configurações da Conta
+        </h1>
+
+        <p class="subtitulo">
+            Gerencie suas informações pessoais, segurança e atividades.
+        </p>
+
+        <!-- MENSAGENS -->
+
+        {% if mensagem %}
+        <div class="mensagem" role="alert">
+            {% if mensagem == "senha_atual_incorreta" %}
+                A senha atual está incorreta.
+            {% elif mensagem == "senha_curta" %}
+                A nova senha deve ter pelo menos 8 caracteres.
+            {% elif mensagem == "senhas_diferentes" %}
+                As novas senhas não coincidem.
+            {% elif mensagem == "senha_igual" %}
+                A nova senha deve ser diferente da senha atual.
+            {% elif mensagem == "perfil_atualizado" %}
+                Suas informações foram atualizadas com sucesso.
+            {% elif mensagem == "usuario_existente" %}
+                Esse nome de usuário já está em uso.
+            {% elif mensagem == "dados_invalidos" %}
+                Verifique as informações e tente novamente.
+            {% else %}
+                Não foi possível concluir a operação.
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- CABEÇALHO DO PERFIL COM DEGRADÊ -->
+
+        <section class="perfil-header">
+
+            <div class="avatar">
+                {{ usuario[0]|upper }}
+            </div>
+
+            <div>
+                <h2>{{ usuario }}</h2>
+                <p>Gerenciamento da conta PhishGuard</p>
+            </div>
+
+        </section>
+
+        <!-- CARDS -->
+
+        <div class="perfil-grid">
+
+            <!-- INFORMAÇÕES PESSOAIS -->
+
+            <section class="perfil-card">
+
+                <h3>Informações Pessoais</h3>
+
+                <p class="descricao">
+                    Visualize e gerencie as informações
+                    associadas à sua conta.
+                </p>
+
+                <div class="campo">
+                    <label for="usuario_visualizacao">
+                        Nome de usuário
+                    </label>
+
+                    <input
+                        type="text"
+                        id="usuario_visualizacao"
+                        value="{{ usuario }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="email_visualizacao">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email_visualizacao"
+                        value="{{ email or '' }}"
+                        placeholder="E-mail não cadastrado"
+                        readonly
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    class="botao"
+                    onclick="abrirModal('modalEditar')"
+                >
+                    Editar informações
+                </button>
+
+            </section>
+
+<!-- SEGURANÇA DA CONTA -->
+<section class="perfil-card">
+
+    <h3>Segurança da Conta</h3>
+
+    {% if conta_google %}
+
+        <p class="descricao">
+            Sua conta PhishGuard está vinculada ao Google.
+        </p>
+
+        <div class="campo">
+            <label>Forma de acesso</label>
+            <input
+                type="text"
+                value="Conta Google"
+                readonly
+            >
+        </div>
+
+        <p class="aviso">
+            Seu acesso é realizado pelo Google.
+            Para alterar sua senha do Google, utilize
+            as configurações de segurança da sua Conta Google.
+        </p>
+
+    {% else %}
+
+        <p class="descricao">
+            Proteja seu acesso e mantenha
+            suas credenciais atualizadas.
+        </p>
+
+        <div class="campo">
+            <label for="senha_visualizacao">
+                Senha da conta
+            </label>
+
+            <input
+                type="password"
+                id="senha_visualizacao"
+                value="********"
+                readonly
+            >
+        </div>
+
+        <button
+            type="button"
+            class="botao"
+            onclick="abrirModal('modalSenha')"
+        >
+            Alterar senha
+        </button>
+
+        <p class="aviso">
+            A alteração exige sua senha atual e encerra
+            a sessão após a confirmação.
+        </p>
+
+    {% endif %}
+
+</section>
+
+            <!-- MINHAS ANÁLISES -->
+
+            <section class="perfil-card">
+
+                <h3>Minhas Análises</h3>
+
+                <p class="descricao">
+                    Acompanhe suas verificações realizadas
+                    no sistema PhishGuard.
+                </p>
+
+                <div class="estatistica">
+                    <span>Total de URLs analisadas</span>
+                    <strong>{{ total_analises }}</strong>
+                </div>
+
+                <a
+                    href="/historico"
+                    class="botao"
+                    style="margin-top: 25px;"
+                >
+                    Ver meu histórico
+                </a>
+
+            </section>
+
+            <!-- SOBRE MINHA CONTA -->
+
+            <section class="perfil-card">
+
+                <h3>Sobre Minha Conta</h3>
+
+                <p class="descricao">
+                    Informações gerais do seu cadastro
+                    na plataforma.
+                </p>
+
+                <div class="estatistica">
+                    <span>Identificador da conta</span>
+                    <strong>#{{ dados_usuario[0] }}</strong>
+                </div>
+
+                <div class="estatistica">
+                    <span>Data de cadastro</span>
+
+                    <strong style="font-size: 13px;">
+                        {% if data_cadastro %}
+                            {{ data_cadastro }}
+                        {% else %}
+                            Não registrada
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <p class="aviso">
+                    Contas antigas podem não possuir
+                    uma data de cadastro registrada.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- JANELA PARA EDITAR INFORMAÇÕES -->
+
+    <div
+        id="modalEditar"
+        class="modal-perfil"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloEditar"
+        aria-hidden="true"
+    >
+        <div class="modal-conteudo">
+
+            <button
+                type="button"
+                class="fechar-modal"
+                onclick="fecharModal('modalEditar')"
+                aria-label="Fechar janela"
+            >
+                &times;
+            </button>
+
+            <h2 id="tituloEditar">
+                Editar informações
+            </h2>
+
+            <p>
+                Atualize seu nome de usuário
+                e seu endereço de e-mail.
+            </p>
+
+            <form method="POST" action="/editar_perfil">
+
+                <div class="campo">
+                    <label for="novo_usuario">
+                        Nome de usuário
+                    </label>
+
+                    <input
+                        type="text"
+                        id="novo_usuario"
+                        name="novo_usuario"
+                        value="{{ usuario }}"
+                        minlength="3"
+                        maxlength="50"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="novo_email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="novo_email"
+                        name="novo_email"
+                        value="{{ email or '' }}"
+                        placeholder="Digite seu e-mail"
+                        maxlength="254"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="acoes-modal">
+
+                    <button
+                        type="button"
+                        class="botao botao-secundario"
+                        onclick="fecharModal('modalEditar')"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="botao">
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- JANELA PARA ALTERAR SENHA -->
+
+    <div
+        id="modalSenha"
+        class="modal-perfil"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloSenha"
+        aria-hidden="true"
+    >
+        <div class="modal-conteudo">
+
+            <button
+                type="button"
+                class="fechar-modal"
+                onclick="fecharModal('modalSenha')"
+                aria-label="Fechar janela"
+            >
+                &times;
+            </button>
+
+            <h2 id="tituloSenha">
+                Alterar senha
+            </h2>
+
+            <p>
+                Informe sua senha atual e escolha uma nova
+                senha com pelo menos 8 caracteres.
+            </p>
+
+            <form method="POST" action="/alterar_senha">
+
+                <div class="campo">
+                    <label for="senha_atual">
+                        Senha atual
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senha_atual"
+                        name="senha_atual"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="nova_senha">
+                        Nova senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="nova_senha"
+                        name="nova_senha"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar_senha">
+                        Confirmar nova senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmar_senha"
+                        name="confirmar_senha"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="acoes-modal">
+
+                    <button
+                        type="button"
+                        class="botao botao-secundario"
+                        onclick="fecharModal('modalSenha')"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="botao">
+                        Salvar nova senha
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- MENSAGEM DO FLASK -->
+
+    <div id="mensagem-flask" hidden>
+        {{ mensagem or '' }}
+    </div>
+
+    <!-- RODAPÉ DA PÁGINA INICIAL -->
+
+    {% include 'footer.html' %}
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        let modalAnterior = null;
+
+        function abrirModal(id) {
+            const modal = document.getElementById(id);
+
+            if (!modal) {
+                return;
+            }
+
+            modalAnterior = document.activeElement;
+
+            modal.classList.add("ativo");
+            modal.setAttribute("aria-hidden", "false");
+
+            const primeiroCampo = modal.querySelector("input");
+
+            if (primeiroCampo) {
+                primeiroCampo.focus();
+            }
+        }
+
+        function fecharModal(id) {
+            const modal = document.getElementById(id);
+
+            if (!modal) {
+                return;
+            }
+
+            modal.classList.remove("ativo");
+            modal.setAttribute("aria-hidden", "true");
+
+            if (modalAnterior) {
+                modalAnterior.focus();
+            }
+        }
+
+        // Fechar clicando fora da janela
+        document.querySelectorAll(".modal-perfil").forEach(
+            function(modal) {
+                modal.addEventListener("click", function(evento) {
+                    if (evento.target === modal) {
+                        fecharModal(modal.id);
+                    }
+                });
+            }
+        );
+
+        // Fechar pressionando ESC
+        document.addEventListener("keydown", function(evento) {
+            if (evento.key === "Escape") {
+                document.querySelectorAll(
+                    ".modal-perfil.ativo"
+                ).forEach(function(modal) {
+                    fecharModal(modal.id);
+                });
+            }
+        });
+
+        // Receber mensagens do Flask
+        const mensagem = document
+            .getElementById("mensagem-flask")
+            .textContent
+            .trim();
+
+        const errosSenha = [
+            "senha_atual_incorreta",
+            "senha_curta",
+            "senhas_diferentes",
+            "senha_igual"
+        ];
+
+        const errosPerfil = [
+            "usuario_existente",
+            "dados_invalidos"
+        ];
+
+        if (errosSenha.includes(mensagem)) {
+            abrirModal("modalSenha");
+        }
+
+        if (errosPerfil.includes(mensagem)) {
+            abrirModal("modalEditar");
+        }
+    </script>
+
+</body>
+</html>

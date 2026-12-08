@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHISHGUARD - Análise de URLs e Segurança Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% include 'topbar.html' %}
+
+<!-- MENSAGEM DE BOAS-VINDAS -->
+<div id="modalBoasVindas" class="boas-vindas-overlay" style="display:none;">
+
+    <div class="boas-vindas-card">
+
+        <h2>Bem-vindo ao PhishGuard</h2>
+
+        <p class="boas-vindas-descricao">
+            Uma plataforma desenvolvida para ajudar você
+            a identificar links suspeitos e navegar com mais segurança.
+        </p>
+
+        <div class="boas-vindas-recursos">
+
+            <div class="boas-vindas-recurso">
+                <div>
+                    <h3>Análise inteligente de URLs</h3>
+                    <p>Identifique possíveis ameaças em links e endereços da web.</p>
+                </div>
+            </div>
+
+            <div class="boas-vindas-recurso">
+                <div>
+                    <h3>Tecnologia de detecção</h3>
+                    <p>Verificações com Machine Learning, heurísticas e VirusTotal.</p>
+                </div>
+            </div>
+
+            <div class="boas-vindas-recurso">
+                <div>
+                    <h3>Resultados explicativos</h3>
+                    <p>Entenda os principais motivos de cada classificação.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="button" onclick="fecharBoasVindas()">
+            Começar a navegar →
+        </button>
+
+        <p class="boas-vindas-aviso">
+            As análises auxiliam na identificação de riscos,
+            mas não garantem segurança absoluta.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- CABEÇALHO -->
+<header>
+    <h1>PHISHGUARD</h1>
+    <p>Sistema de Detecção de Phishing e Análise de URLs</p>
+</header>
+
+<!-- CARD PRINCIPAL DE ANÁLISE -->
+
+
+<div class="atalhos-laterais">
+
+    <!-- ATALHOS DO LADO ESQUERDO -->
+    <div class="atalhos-coluna atalhos-esquerda">    
+
+<div class="atalho-card"
+     onclick="abrirModalFooter('praticas')">
+    <h3>Boas Práticas</h3>
+</div>
+
+        <div class="atalho-card"
+     onclick="abrirCadastro()">
+    <h3>Criar Conta</h3>
+    </div>
+
+
+    </div>
+
+    <!-- ATALHOS DO LADO DIREITO -->
+    <div class="atalhos-coluna atalhos-direita">
+
+        <div class="atalho-card"
+             onclick="abrirModalFooter('certbr')">
+            <h3>Denúncias</h3>
+        </div>
+
+        <div class="atalho-card"
+             onclick="abrirModalFooter('falso_positivo')">
+            <h3>Reportar Erro</h3>
+        </div>
+
+    </div>
+
+<div class="container">
+
+    <p class="sub">
+        Cole o endereço de um site abaixo para verificar possíveis ameaças.
+    </p>
+
+    <form method="POST" action="/" onsubmit="mostrarLoading()">
+        <input type="text" name="url" placeholder="Digite ou cole a URL que deseja analisar" required>
+        <button type="submit">Analisar URL</button>
+    </form>
+
+    <p class="url-exemplo">
+    Exemplo de endereço: https://www.google.com
+</p>
+    
+    <div id="loading" style="display:none; margin-top:20px; font-weight:600; color: #38bdf8;">
+        Analisando características da URL e consultando motores de segurança...
+    </div>
+
+{% if resultado %}
+
+    {% if resultado.status in ["URL inválida", "URL com alertas de segurança", "Verificação inconclusiva"] %}
+        <div style="margin-top:25px; padding:22px; background:rgba(234,179,8,0.10); border:1px solid #eab308; border-radius:12px;">
+            <h2 style="margin:0 0 12px 0; font-size:22px; color:#eab308;">
+                {{ resultado.status }}
+            </h2>
+
+    {% elif resultado.is_phishing %}
+        <div style="margin-top:25px; padding:22px; background:rgba(239,68,68,0.10); border:1px solid #ef4444; border-radius:12px;">
+            <h2 style="margin:0 0 12px 0; font-size:22px; color:#ef4444;">
+                {{ resultado.status }}
+            </h2>
+
+    {% else %}
+        <div style="margin-top:25px; padding:22px; background:rgba(34,197,94,0.10); border:1px solid #22c55e; border-radius:12px;">
+            <h2 style="margin:0 0 12px 0; font-size:22px; color:#22c55e;">
+                {{ resultado.status }}
+            </h2>
+    {% endif %}
+
+            <h3 style="margin:15px 0 8px 0; font-size:14px; color:#ffffff;">
+                Motivos da análise:
+            </h3>
+            <ul style="margin:0; padding-left:20px; color:#cbd5e1; font-size:14px;">
+                {% for motivo in resultado.motivos %}
+                    <li style="margin-bottom:6px;">
+                        {{ motivo }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+{% endif %}
+
+</div>
+
+</div> <!-- FIM DOS ATALHOS LATERAIS -->
+
+<!-- SEPARADOR DA SEÇÃO EDUCATIVA -->
+<div class="info-separador">
+    <span>Saiba mais sobre phishing</span>
+</div>
+
+<!-- CARDS EDUCATIVOS -->
+<section class="info-section">
+
+    <div class="info-card">
+        <h3>O que é Phishing?</h3>
+        <p>
+            Phishing é um golpe digital onde criminosos criam sites,
+            e-mails ou mensagens falsas idênticas às de empresas
+            confiáveis para enganar você e roubar senhas e cartões.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Como os Golpes Chegam até Você?</h3>
+        <p>
+            As abordagens mais comuns acontecem por e-mail,
+            SMS (Smishing), mensagens no WhatsApp ou redes sociais,
+            sempre com promessas irrecusáveis ou alertas urgentes.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Gatilhos Emocionais Usados</h3>
+        <p>
+            Fique atento a mensagens que tentam causar
+            <strong>urgência ou medo</strong>
+            (ex: <i>"Sua conta será bloqueada hoje"</i>)
+            ou <strong>ganância</strong>
+            (ex: <i>"Você ganhou um prêmio"</i>).
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Sinais de Alerta no Endereço (URL)</h3>
+        <p>
+            Sempre observe o domínio. Golpistas trocam letras
+            por números, usam hífens em excesso ou criam
+            subdomínios estranhos tentando imitar marcas conhecidas.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Regras de Ouro da Prevenção</h3>
+        <p>
+            Nunca clique em links enviados por desconhecidos.
+            Em vez de clicar, abra o navegador e digite você mesmo
+            o site oficial. Ative também a verificação em duas etapas.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Clicou em um Link Suspeito?</h3>
+        <p>
+            Se você digitou dados em um site suspeito,
+            troque imediatamente as senhas das suas contas
+            e avise seu banco caso tenha informado dados financeiros.
+        </p>
+    </div>
+
+</section>
+
+<!-- MODAIS DE AUTENTICAÇÃO -->
+<div id="msg-modal" class="login-modal">
+    <div class="login-box">
+        <p id="msg-text" style="color: #ffffff; text-align: center; margin-bottom: 20px; font-weight: 600;"></p>
+        <button onclick="fecharMensagem()" style="width: 100%;">OK</button>
+    </div>
+</div>
+
+<div id="login-modal" class="login-modal">
+    <div class="login-box">
+        <h2>Login</h2>
+        <form method="POST" action="/login">
+            <input type="text" name="usuario" placeholder="Usuário" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+
+        <a href="/login/google" class="google-login-btn">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+         alt=""
+         class="google-icon">
+        Continuar com Google
+        </a>
+
+        <span class="fechar" onclick="fecharLogin()">✖</span>
+    </div>
+</div>
+<div id="cadastro-modal" class="login-modal">
+    <div class="login-box">
+        <h2>Criar conta</h2>
+
+        <form method="POST" action="/cadastro">
+            <input type="text" name="usuario" placeholder="Usuário" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <a href="/login/google" class="google-login-btn">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+         alt=""
+         class="google-icon">
+        Criar conta com Google
+        </a>
+
+        <span class="fechar" onclick="fecharCadastro()">✖</span>
+    </div>
+</div>
+
+<script>
+function mostrarLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+
+function abrirLogin() {
+    document.getElementById("login-modal").style.display = "flex";
+}
+
+function fecharLogin() {
+    document.getElementById("login-modal").style.display = "none";
+}
+
+function abrirCadastro() {
+    document.getElementById("cadastro-modal").style.display = "flex";
+}
+
+function fecharCadastro() {
+    document.getElementById("cadastro-modal").style.display = "none";
+}
+
+function fecharMensagem() {
+    document.getElementById("msg-modal").style.display = "none";
+}
+
+window.onload = function() {
+    const msg = "{{ mensagem }}";
+    let texto = "";
+
+    if (msg === "google_autenticado") texto = "Conta Google autenticada com sucesso";
+    else if (msg === "google_erro") texto = "Erro ao autenticar com Google";
+    else if (msg === "cadastro_ok") texto = "Usuário cadastrado com sucesso";
+    else if (msg === "usuario_existente") texto = "Usuário já existe";
+    else if (msg === "senha_errada") texto = "Senha incorreta";
+    else if (msg === "usuario_nao_existe") texto = "Usuário não encontrado";
+    else if (msg === "login_ok") texto = "Login realizado com sucesso";
+    else if (msg === "acesso_negado") texto = "Acesso permitido apenas para administradores";
+
+    if (texto !== "") {
+        document.getElementById("msg-text").innerText = texto;
+        document.getElementById("msg-modal").style.display = "flex";
+        window.history.replaceState({}, document.title, "/");
+    }
+};
+</script>
+
+        <!-- Conteúdo principal do index.html (Barra de Busca, Resultados, etc.) -->
+
+    <!-- Componente do Rodapé -->
+    {% include 'footer.html' %}
+
+    <!-- Componente do Assistente Virtual -->
+    {% include 'chat_widget.html' %}
+
+    <script>
+    function fecharBoasVindas() {
+        document.getElementById("modalBoasVindas").style.display = "none";
+        localStorage.setItem("phishguard_boas_vindas", "visualizado");
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const modal = document.getElementById("modalBoasVindas");
+
+        if (modal && !localStorage.getItem("phishguard_boas_vindas")) {
+            modal.style.display = "flex";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Histórico de Análises</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* ESTILO DO AVATAR / PERFIL PROFISSIONAL DA TOPBAR */
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 14px 6px 8px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-badge:hover {
+            border-color: #38bdf8;
+            background: rgba(30, 41, 59, 0.9);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+        }
+
+        .user-avatar-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .user-name-label {
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .user-arrow {
+            color: var(--text-secondary);
+            font-size: 10px;
+            margin-left: 2px;
+        }
+        /* RESPONSIVIDADE DO HISTÓRICO */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+        padding: 20px 12px;
+    }
+
+    .container table {
+        min-width: 650px;
+    }
+
+    .container th,
+    .container td {
+        padding: 10px;
+    }
+
+}
+/* HISTÓRICO RESPONSIVO - CELULAR */
+
+@media (max-width: 600px) {
+
+    .container table {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .container table thead {
+        display: none;
+    }
+
+    .container table tbody,
+    .container table tr,
+    .container table td {
+        display: block;
+        width: 100%;
+    }
+
+    .container table tr {
+        margin-bottom: 15px;
+        padding: 12px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.6);
+    }
+
+    .container table td {
+        padding: 8px 0 !important;
+        text-align: left !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+
+{% include 'topbar.html' %}
+
+<!-- CABEÇALHO -->
+<header>
+    <h1>HISTÓRICO DE CONSULTAS</h1>
+    <p>Registro pessoal de URLs analisadas pela sua conta</p>
+</header>
+
+<!-- CONTAINER DO HISTÓRICO (LARGURA ORIGINAL RESTAURADA PARA 850PX) -->
+<div class="container" style="max-width: 850px; text-align: left;">
+    {% if historico %}
+        
+        <!-- BOTÃO DE LIMPAR TODO O HISTÓRICO -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <p style="color: var(--text-secondary); margin: 0; font-size: 14px;">Suas pesquisas salvas:</p>
+            <form action="/limpar_historico" method="POST" onsubmit="return confirm('Tem certeza que deseja apagar todo o seu histórico?');">
+                <button type="submit" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 14px; font-size: 12px; cursor: pointer; border-radius: 6px; font-weight: 600;">
+                    Limpar Todo o Histórico
+                </button>
+            </form>
+        </div>
+
+        <div style="overflow-x: auto; background: rgba(255, 255, 255, 0.02); border-radius: 12px; border: 1px solid var(--card-border); padding: 15px;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--card-border); color: var(--accent-cyan); font-size: 13px;">
+                        <th style="padding: 12px;">Data / Hora</th>
+                        <th style="padding: 12px;">URL Analisada</th>
+                        <th style="padding: 12px;">Resultado</th>
+                        <th style="padding: 12px; text-align: center;">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in historico %}
+                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 13px;">
+                            <td style="padding: 12px; color: var(--text-secondary); white-space: nowrap;">{{ item[3] }}</td>
+                            <td style="padding: 12px; word-break: break-all; color: #ffffff;">{{ item[1] }}</td>
+                            <td style="padding: 12px; font-weight: 600;">
+
+    {% set texto = item[2] | string %}
+
+    {% if "'status': '" in texto %}
+        {% set status = texto.split("'status': '")[1].split("'")[0] %}
+    {% else %}
+        {% set status = texto %}
+    {% endif %}
+
+    {% if "'motivos': " in texto %}
+        {% set motivos_texto = texto.split("'motivos': ", 1)[1] %}
+        {% set motivos_texto = motivos_texto.rsplit("}", 1)[0] %}
+    {% else %}
+        {% set motivos_texto = "" %}
+    {% endif %}
+
+    {% if 'segura' in status.lower() or 'seguro' in status.lower() %}
+        <div style="color: #22c55e;">
+            {{ status }}
+        </div>
+    {% else %}
+        <div style="color: #ef4444;">
+            {{ status }}
+        </div>
+    {% endif %}
+
+    {% if motivos_texto %}
+        <div style="margin-top: 10px; color: #cbd5e1; font-size: 12px; font-weight: 400; line-height: 1.6;">
+            <strong>Motivos da análise:</strong>
+            <p style="margin-top: 5px;">
+            {{ motivos_texto | replace("['", "") | replace("']", "") | replace("', '", " • ") }}            </p>
+        </div>
+    {% endif %}
+
+</td>
+                            <td style="padding: 12px; text-align: center;">
+                                <form action="/excluir_historico/{{ item[0] }}" method="POST" style="margin: 0;">
+                                    <button type="submit" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 4px; font-weight: 600;" title="Excluir esta linha">
+                                        Excluir
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+        <div style="text-align: center; padding: 25px;">
+            <p style="color: var(--text-secondary);">
+                Seu histórico está limpo.
+            </p>
+            <button onclick="window.location.href='/'" style="margin-top: 15px;">Fazer nova análise</button>
+        </div>
+    {% endif %}
+</div>
+
+<!-- RODAPÉ DA PÁGINA -->
+<footer style="text-align: center; padding: 30px 20px; color: var(--text-secondary); font-size: 13px; border-top: 1px solid var(--card-border); margin-top: 40px;">
+    <p style="margin-bottom: 8px; font-weight: 600; color: #ffffff;">PHISHGUARD — Proteção e Análise de Segurança Digital</p>
+    <p style="margin: 0;">Histórico Privado do Usuário</p>
+</footer>
+
+</body>
+</html>

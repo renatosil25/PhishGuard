@@ -1,0 +1,526 @@
+<!-- ================= WIDGET DO ASSISTENTE VIRTUAL ================= -->
+<style>
+    /* Botão Flutuante (Canto Inferior Esquerdo) */
+    .chat-widget-btn {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        width: 60px;
+        height: 60px;
+        background-color: #0066cc;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 9999;
+        transition: transform 0.3s ease, background-color 0.3s;
+        border: 2px solid #38bdf8;
+    }
+
+    .chat-widget-btn:hover {
+        transform: scale(1.1);
+        background-color: #004999;
+    }
+
+    /* Caixa de Chat Flutuante */
+    .chat-box {
+        display: none;
+        position: fixed;
+        bottom: 95px;
+        left: 25px;
+        width: 350px;
+        height: 480px;
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        flex-direction: column;
+        z-index: 9999;
+        overflow: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .chat-box.aberto {
+        display: flex;
+    }
+
+    /* Cabeçalho do Chat */
+    .chat-header {
+        background-color: #0f172a;
+        color: #ffffff;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #334155;
+    }
+
+    .chat-header-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .chat-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Botão 'Novo Chat' no Cabeçalho */
+    .chat-action-btn {
+        background: #334155;
+        border: 1px solid #475569;
+        color: #38bdf8;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 10px;
+        border-radius: 6px;
+        transition: color 0.2s, background-color 0.2s;
+    }
+
+    .chat-action-btn:hover {
+        color: #ffffff;
+        background-color: #0284c7;
+        border-color: #38bdf8;
+    }
+
+    /* Botão de Fechar com Ícone SVG Minimalista */
+    .chat-close-btn {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.2s, background-color 0.2s;
+    }
+
+    .chat-close-btn:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Corpo das Mensagens */
+    .chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-color: #0f172a;
+    }
+
+    .msg {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .msg-bot {
+        background-color: #1e293b;
+        color: #e2e8f0;
+        align-self: flex-start;
+        border: 1px solid #334155;
+    }
+
+    .msg-user {
+        background-color: #0066cc;
+        color: #ffffff;
+        align-self: flex-end;
+    }
+
+    /* Opções Rápidas - Alto Contraste */
+    .chat-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 5px;
+    }
+
+    .opt-btn {
+        background-color: #0284c7;
+        color: #ffffff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .opt-btn:hover {
+        background-color: #0369a1;
+        color: #ffffff;
+    }
+
+    /* Rodapé / Input de Envio */
+    .chat-footer {
+        padding: 10px;
+        background-color: #1e293b;
+        display: flex;
+        gap: 8px;
+        border-top: 1px solid #334155;
+    }
+
+    .chat-footer input {
+        flex: 1;
+        background-color: #0f172a;
+        border: 1px solid #334155;
+        color: #ffffff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        outline: none;
+    }
+
+    .chat-footer button {
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .chat-footer button:hover {
+        background-color: #004999;
+    }
+    /* RESPONSIVIDADE DO CHAT NO CELULAR */
+
+@media (max-width: 600px) {
+
+    .chat-widget-btn {
+        left: auto;
+        right: 15px;
+        bottom: 20px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .chat-box {
+        left: 10px;
+        right: 10px;
+        bottom: 85px;
+        width: auto;
+        height: min(480px, 70dvh);
+    }
+
+}
+</style>
+
+<!-- Botão do Balão de Conversa (Canto Inferior Esquerdo) -->
+<div class="chat-widget-btn" onclick="toggleChat()">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+</div>
+
+<!-- Janela de Atendimento Virtual -->
+<div class="chat-box" id="chatBox">
+    <div class="chat-header">
+        <div class="chat-header-title">
+            <span>Suporte PhishGuard</span>
+        </div>
+        <div class="chat-header-actions">
+            <!-- Botão de Novo Chat -->
+            <button class="chat-action-btn" onclick="limparChat()" title="Iniciar Nova Conversa">Novo Chat</button>
+            <!-- Botão de Fechar com Ícone SVG Minimalista -->
+            <button class="chat-close-btn" onclick="toggleChat()" title="Fechar Chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-bot">
+            Olá! Sou o assistente do <strong>PhishGuard</strong>. Como posso te ajudar a identificar links suspeitos e tirar dúvidas de segurança hoje?
+        </div>
+        <div class="chat-options">
+            <button class="opt-btn" onclick="responderQuick('Como criar conta?')">Como criar conta?</button>
+            <button class="opt-btn" onclick="responderQuick('O que é Phishing?')">O que é Phishing?</button>
+            <button class="opt-btn" onclick="responderQuick('O que é SSL / HTTPS?')">O que é HTTPS?</button>
+            <button class="opt-btn" onclick="responderQuick('Como criar senhas seguras?')">Senhas Seguras</button>
+            <button class="opt-btn" onclick="responderQuick('Como funciona a análise?')">Como funciona a análise?</button>
+            <button class="opt-btn" onclick="responderQuick('Reportar erro na análise')">Reportar erro na análise</button>
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chatInput" placeholder="Digite sua dúvida..." onkeypress="handleKeyPress(event)">
+        <button onclick="enviarMensagem()">Enviar</button>
+    </div>
+</div>
+
+<script>
+    let relatoEmAndamento = null;
+
+    let urlRelatada = null;
+    function toggleChat() {
+        const chat = document.getElementById('chatBox');
+        chat.classList.toggle('aberto');
+    }
+
+    function limparChat() {
+        relatoEmAndamento = null;
+        urlRelatada = null;
+        
+        
+        const container = document.getElementById('chatMessages');
+        container.innerHTML = `
+            <div class="msg msg-bot">
+                Conversa reiniciada! Como posso te ajudar agora?
+            </div>
+            <div class="chat-options">
+                <button class="opt-btn" onclick="responderQuick('Como criar conta?')">Como criar conta?</button>
+                <button class="opt-btn" onclick="responderQuick('O que é Phishing?')">O que é Phishing?</button>
+                <button class="opt-btn" onclick="responderQuick('O que é SSL / HTTPS?')">O que é HTTPS?</button>
+                <button class="opt-btn" onclick="responderQuick('Como criar senhas seguras?')">Senhas Seguras</button>
+                <button class="opt-btn" onclick="responderQuick('Como funciona a análise?')">Como funciona a análise?</button>
+                <button class="opt-btn" onclick="responderQuick('Reportar erro na análise')">Reportar erro na análise</button>
+            </div>
+        `;
+    }
+
+    function responderQuick(pergunta) {
+        adicionarMensagem(pergunta, 'user');
+
+        setTimeout(async () => {
+        let resposta = await obterRespostaAmpliada(pergunta);
+        adicionarMensagem(resposta, 'bot');
+        }, 400);
+    }
+
+    function enviarMensagem() {
+        const input = document.getElementById('chatInput');
+        const texto = input.value.trim();
+        if (!texto) return;
+
+        adicionarMensagem(texto, 'user');
+        input.value = '';
+
+        setTimeout(async () => {
+        let resposta = await obterRespostaAmpliada(texto);
+        adicionarMensagem(resposta, 'bot');
+        }, 500);
+    }
+
+            async function obterRespostaAmpliada(texto) {
+            const lower = texto.toLowerCase();
+        if (
+    relatoEmAndamento === "confirmar_falso_positivo" ||
+    relatoEmAndamento === "confirmar_falso_negativo"
+) {
+    if (lower.trim() === "não" || lower.trim() === "nao") {
+        relatoEmAndamento = null;
+        urlRelatada = null;
+        return "Tudo bem! O relato não foi registrado.";
+    }
+
+    
+if (lower.trim() === "sim") {
+    const tipoErro = relatoEmAndamento === "confirmar_falso_positivo"
+        ? "falso_positivo"
+        : "falso_negativo";
+
+    const classificacao = tipoErro === "falso_positivo"
+        ? "perigoso"
+        : "seguro";
+
+    try {
+        const resposta = await fetch("/registrar_relato", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                url: urlRelatada,
+                tipo_erro: tipoErro,
+                classificacao: classificacao
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            return "Não foi possível registrar o relato. Tente novamente.";
+        }
+
+        relatoEmAndamento = null;
+        urlRelatada = null;
+
+        return "Seu relato foi registrado com sucesso!<br><br>" +
+            "Número do protocolo: <strong>" + dados.protocolo + "</strong>.<br><br>" +
+            "O relato ficará disponível para revisão pela administração do PhishGuard.";
+
+    } catch (erro) {
+        return "Ocorreu um erro de comunicação. Tente novamente.";
+    }
+}
+
+    return "Por favor, responda sim ou não para confirmar o registro.";
+}
+        
+        // Recebe a classificação informada pelo usuário
+        if (relatoEmAndamento === "aguardando_classificacao") {
+            const resposta = texto.toLowerCase().trim();
+
+            if (
+                resposta.includes("perigoso") ||
+                resposta.includes("suspeito") ||
+                resposta.includes("malicioso")
+            ) {
+                relatoEmAndamento = "confirmar_falso_positivo";
+
+                return "<strong>Possível falso positivo</strong><br><br>" +
+                    "Entendi! O PhishGuard classificou o endereço como perigoso, " +
+                    "mas você acredita que ele é seguro.<br><br>" +
+                    "Essa situação pode acontecer porque nenhum sistema de detecção " +
+                    "é totalmente preciso.<br><br>" +
+                    "Evite acessar o endereço até confirmar sua segurança por outros meios.<br><br>" +
+                    "Deseja registrar esse relato para revisão? Responda sim ou não.";            }
+
+            if (
+                resposta.includes("seguro") ||
+                resposta.includes("segura")
+            ) {
+                relatoEmAndamento = "confirmar_falso_negativo";
+
+                return "<strong>Possível falso negativo</strong><br><br>" +
+                    "Entendi! O PhishGuard classificou o endereço como seguro, " +
+                    "mas você suspeita que ele seja perigoso.<br><br>" +
+                    "Não acesse o link nem informe dados pessoais até verificar sua segurança.<br><br>" +
+                    "Deseja registrar esse relato para revisão? Responda sim ou não.";
+            }
+
+            return "Não consegui entender a classificação. " +
+                "O PhishGuard apresentou o resultado como seguro ou perigoso?";
+        }
+
+        // Continua o atendimento de um relato
+        if (relatoEmAndamento === "aguardando_url") {
+            const url = texto.trim();
+
+            try {
+                const endereco = new URL(url);
+
+                if (!["http:", "https:"].includes(endereco.protocol)) {
+                    throw new Error("Protocolo inválido");
+                }
+
+                urlRelatada = endereco.href;
+                relatoEmAndamento = "aguardando_classificacao";
+
+                return "<strong>URL recebida!</strong><br><br>" +
+                    "Agora me confirme: o PhishGuard classificou esse site como seguro ou perigoso?";
+            } catch (erro) {
+                return "Não consegui identificar uma URL válida. " +
+                    "Por favor, envie o endereço completo, começando com https:// ou http://.";
+            }
+        }
+          
+        // Relatos de falsos positivos e falsos negativos
+        if (
+            lower.includes("reportar erro na análise") ||
+            lower.includes("falso positivo") ||
+            lower.includes("falso negativo") ||
+            lower.includes("classificação errada") ||
+            lower.includes("classificou errado") ||
+            lower.includes("resultado incorreto") ||
+            lower.includes("site seguro como perigoso") ||
+            lower.includes("site perigoso como seguro")
+        ) {
+            relatoEmAndamento = "aguardando_url";
+
+            return "<strong>Reportar erro na análise</strong><br><br>" +
+                "Entendi que você encontrou uma possível classificação incorreta no PhishGuard.<br><br>" +
+                "Você pode me informar qual URL foi analisada e se o sistema a classificou como segura ou perigosa?<br><br>" +
+                "Com essas informações, poderemos identificar melhor o problema.";
+        }
+   
+
+        // 0. Cadastro e Criação de Conta
+        if (lower.includes("criar conta") || lower.includes("cadastro") || lower.includes("cadastrar") || lower.includes("registrar") || lower.includes("conta")) {
+            return "<strong>Como criar uma conta no PhishGuard:</strong><br>1. Clique na opção <strong>'Cadastrar'</strong> no menu superior da página.<br>2. Preencha seu nome, um e-mail válido e crie uma senha segura.<br>3. Após confirmar o cadastro, faça o login para salvar seu histórico de análises.";
+        }
+
+        // 1. Emergência / Golpe ativo
+        if (lower.includes("cliquei") || lower.includes("pagina falsa") || lower.includes("página falsa") || lower.includes("golpe") || lower.includes("vazou") || lower.includes("hackea")) {
+            return "<strong>Passos de emergência se clicou em um link suspeito:</strong><br>1. <strong>Feche a página:</strong> Não preencha nenhum formulário.<br>2. <strong>Troque senhas:</strong> Se informou credenciais, mude a senha em um dispositivo seguro.<br>3. <strong>Avise o banco:</strong> Caso envolva cartões ou Pix, notifique a instituição.<br>4. <strong>Varredura:</strong> Execute um antivírus no aparelho.";
+        }
+
+        // 2. Phishing e Engenharia Social
+        if (lower.includes("phishing") || lower.includes("engenharia social")) {
+            return "<strong>Phishing</strong> é uma técnica de engenharia social onde criminosos usam mensagens ou sites clonados (bancos, e-commerce, redes sociais) para enganar vítimas e obter senhas, cartões de crédito e dados pessoais.";
+        }
+
+        // 3. SSL / HTTPS / Criptografia
+        if (lower.includes("https") || lower.includes("ssl") || lower.includes("cadeado") || lower.includes("criptografia")) {
+            return "<strong>HTTPS (com SSL/TLS)</strong> indica que a comunicação entre seu navegador e o site é criptografada. Porém, atenção: <em>sites maliciosos também podem ter HTTPS</em>! Por isso o PhishGuard analisa múltiplos fatores além do cadeado.";
+        }
+
+        // 4. Senhas e Autenticação (2FA)
+        if (lower.includes("senha") || lower.includes("2fa") || lower.includes("dois fatores") || lower.includes("autenticação")) {
+            return "<strong>Dicas de Senha Segura:</strong><br>• Use ao menos 12 caracteres misturando letras, números e símbolos.<br>• Ative a <strong>Autenticação em Dois Fatores (2FA)</strong> em todas as suas contas.<br>• Utilize um gerenciador de senhas para não repetir credenciais.";
+        }
+
+        // 5. Bancos, Pix e Finanças
+        if (lower.includes("banco") || lower.includes("pix") || lower.includes("cartao") || lower.includes("cartão") || lower.includes("fatura")) {
+            return "<strong>Segurança Bancária:</strong> Bancos raramente enviam links diretos por SMS ou WhatsApp pedindo atualização de cadastro ou chave Pix de emergência. Sempre acesse pelo aplicativo oficial!";
+        }
+
+        // 6. Como o PhishGuard funciona / Machine Learning
+        if (lower.includes("como funciona") || lower.includes("machine learning") || /\bia\b/.test(lower) || lower.includes("modelo") || lower.includes("random forest")) {
+            return "<strong>Arquitetura PhishGuard:</strong> Nosso sistema utiliza o algoritmo <em>Random Forest</em> treinado em milhares de URLs, integrado à API global do VirusTotal e a um motor de IA Explicável (XAI) que descreve os riscos identificados.";
+        }
+
+        // 7. VirusTotal / Base Global
+        if (lower.includes("virustotal") || lower.includes("antivirus") || lower.includes("antivírus")) {
+            return "O <strong>VirusTotal</strong> é uma plataforma global que consulta mais de 70 motores de segurança antivírus em tempo real. O PhishGuard se conecta a ele para validar a reputação das URLs.";
+        }
+
+        // 8. Cumprimentos e Cortesia
+        if (lower.includes("oi") || lower.includes("olá") || lower.includes("ola") || lower.includes("boa tarde") || lower.includes("bom dia")) {
+            return "Olá! Como posso te ajudar com a segurança da sua navegação ou dúvidas do PhishGuard?";
+        }
+        if (lower.includes("obrigado") || lower.includes("obrigada") || lower.includes("valeu")) {
+            return "Por nada! Fique sempre atento aos links que recebe e boa navegação!";
+        }
+
+        // Resposta Padrão (Fallback)
+        return "Você pode colar qualquer URL na barra de busca principal para verificar o nível de risco. Se tiver dúvidas sobre criação de conta, senhas, HTTPS, phishing ou o funcionamento do sistema, basta perguntar!";
+    }
+
+    function adicionarMensagem(texto, tipo) {
+        const container = document.getElementById('chatMessages');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = tipo === 'user' ? 'msg msg-user' : 'msg msg-bot';
+        msgDiv.innerHTML = texto;
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            enviarMensagem();
+        }
+    }
+</script>
+<!-- ================= FIM DO WIDGET ================= -->

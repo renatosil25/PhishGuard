@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHISHGUARD - Painel do Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+
+    /* MENU DE ABAS DO PAINEL ADMINISTRATIVO */
+    .aba-admin {
+        flex: 1;
+        min-width: 150px;
+        padding: 13px 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .aba-admin:hover {
+        background: rgba(56, 189, 248, 0.08);
+        color: #ffffff;
+        border-color: #38bdf8;
+    }
+
+    .aba-admin.ativa {
+    background: #1e293b;
+    color: #ffffff;
+    border-color: #475569;
+    }
+
+         .esconder-linha {
+            display: none !important;
+        }
+
+        /* Filtros estilo Excel */
+        .filtros-excel {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .select-filtro {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border, #334155);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .select-filtro option {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .select-filtro:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+
+        /* Badges de Status */
+        .badge-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-seguro {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-phishing {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Seção Visual de Estatísticas */
+        .secao-stats {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border, #334155);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .item-barra {
+            margin-bottom: 15px;
+        }
+
+        .label-barra {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary, #94a3b8);
+            margin-bottom: 6px;
+        }
+
+        .trilho-barra {
+            background: #0f172a;
+            border-radius: 6px;
+            height: 12px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+
+        .preenchimento-phishing {
+            background: #ef4444;
+            height: 100%;
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .preenchimento-seguro {
+            background: #22c55e;
+            height: 100%;
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'topbar.html' %}
+
+<!-- CABEÇALHO -->
+<header>
+    <h1>PAINEL DE ADMINISTRAÇÃO</h1>
+    <p>Métricas e controle do sistema PHISHGUARD</p>
+</header>
+
+<div class="container" style="max-width: 900px; text-align: left; margin: 0 auto; padding: 0 20px;">
+
+
+<!-- MENU DE NAVEGAÇÃO DO PAINEL -->
+<div class="menu-admin" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; margin-bottom: 25px;">
+
+    <button type="button" class="aba-admin ativa" onclick="mostrarAbaAdmin('visao-geral', this)">
+        Visão Geral
+    </button>
+
+    <button type="button" class="aba-admin" onclick="mostrarAbaAdmin('historico', this)">
+        Histórico de Análises
+    </button>
+
+    <button type="button" class="aba-admin" onclick="mostrarAbaAdmin('relatos', this)">
+        Relatos de Erros
+    </button>
+
+    <button type="button" class="aba-admin" onclick="mostrarAbaAdmin('usuarios', this)">
+        Usuários
+    </button>
+
+</div>
+
+    <div id="visao-geral" class="conteudo-aba">
+    <!-- CARDS DE ESTATÍSTICAS (com margem superior para afastar do cabeçalho) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 35px; margin-bottom: 30px;">
+        
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.06);">
+            <p style="color: var(--text-secondary, #94a3b8); font-size: 12px; margin: 0;">Usuários Cadastrados</p>
+            <h2 id="valUsuarios" style="color: #38bdf8; font-size: 28px; margin: 6px 0 0 0;">{{ total_usuarios if total_usuarios is not sequence else total_usuarios[0] }}</h2>
+        </div>
+
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.06);">
+            <p style="color: var(--text-secondary, #94a3b8); font-size: 12px; margin: 0;">Total de Análises</p>
+            <h2 id="valAnalises" style="color: #ffffff; font-size: 28px; margin: 6px 0 0 0;">{{ total_analises if total_analises is not sequence else total_analises[0] }}</h2>
+        </div>
+
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.06);">
+            <p style="color: var(--text-secondary, #94a3b8); font-size: 12px; margin: 0;">Ameaças Detectadas</p>
+            <h2 id="valPerigosos" style="color: #ef4444; font-size: 28px; margin: 6px 0 0 0;">{{ total_perigosos if total_perigosos is not sequence else total_perigosos[0] }}</h2>
+        </div>
+
+    </div>
+
+    <!-- SEÇÃO VISUAL DE ESTATÍSTICAS (CALCULADAS VIA JS) -->
+    <div class="secao-stats">
+        <h3 style="color: #ffffff; font-size: 15px; margin-top: 0; margin-bottom: 18px;">Proporção de Diagnósticos (%)</h3>
+        
+        <div class="item-barra">
+            <div class="label-barra">
+                <span>Ameaças de Phishing</span>
+                <strong id="txtPercPhishing">0%</strong>
+            </div>
+            <div class="trilho-barra">
+                <div id="barPercPhishing" class="preenchimento-phishing"></div>
+            </div>
+        </div>
+
+        <div class="item-barra">
+            <div class="label-barra">
+                <span>URLs Seguras</span>
+                <strong id="txtPercSeguras">0%</strong>
+            </div>
+            <div class="trilho-barra">
+                <div id="barPercSeguras" class="preenchimento-seguro"></div>
+            </div>
+        </div>
+    </div>
+
+    </div> <!-- FIM DA ABA VISÃO GERAL -->
+
+    <!-- LOG GLOBAL DE PESQUISAS -->
+        <div id="historico" class="conteudo-aba" style="display: none;">
+        <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px;">Log Global de Análises Recentes</h3>
+    
+    <!-- FILTROS ESTILO EXCEL -->
+    <div class="filtros-excel">
+        <select id="filtroUsuario" class="select-filtro" onchange="aplicarFiltroExcel()">
+            <option value="">Filtrar por Usuário (Todos)</option>
+            {% for u in usuarios %}
+                {% set nome_u = u[1] if u is sequence and u|length > 1 else (u[0] if u is sequence else u) %}
+                <option value="{{ nome_u }}">{{ nome_u }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="filtroResultado" class="select-filtro" onchange="aplicarFiltroExcel()">
+            <option value="">Filtrar por Resultado (Todos)</option>
+            <option value="seguro">Seguro</option>
+            <option value="phishing">Phishing / Suspeito</option>
+        </select>
+
+        <input type="text" id="filtroBusca" class="select-filtro" placeholder="Buscar por URL..." onkeyup="aplicarFiltroExcel()">
+    </div>
+
+    {% if log %}
+        <div style="overflow-x: auto; background: rgba(255, 255, 255, 0.02); border-radius: 10px; border: 1px solid var(--card-border, #334155); padding: 10px; margin-bottom: 30px;">
+            <table id="tabelaAdmin" style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--card-border, #334155); color: var(--accent-cyan, #38bdf8); font-size: 12px;">
+                        <th style="padding: 10px;">Usuário</th>
+                        <th style="padding: 10px;">Data / Hora</th>
+                        <th style="padding: 10px;">URL Analisada</th>
+                        <th style="padding: 10px;">Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in log %}
+                        {% set user_col = item[0] if item is sequence and item|length > 0 else item %}
+                        {% set url_col = item[1] if item is sequence and item|length > 1 else '' %}
+                        {% set res_col = item[2]|string if item is sequence and item|length > 2 else '' %}
+                        {% set data_col = item[3] if item is sequence and item|length > 3 else '' %}
+                        
+                        {% set e_phishing = ('is_phishing\': true' in res_col|lower) or ('phishing' in res_col|lower and 'is_phishing\': false' not in res_col|lower and 'url segura' not in res_col|lower) %}
+                        {% set cat_res = 'phishing' if e_phishing else 'seguro' %}
+
+                        <tr class="linha-log" data-usuario="{{ user_col }}" data-resultado="{{ cat_res }}" data-url="{{ url_col }}" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 12px;">
+                            <td style="padding: 10px; color: #38bdf8; font-weight: 600;">{{ user_col }}</td>
+                            <td style="padding: 10px; color: var(--text-secondary, #94a3b8); white-space: nowrap;">{{ data_col }}</td>
+                            <td style="padding: 10px; word-break: break-all; color: #ffffff;">{{ url_col }}</td>
+                            <td style="padding: 10px; font-weight: 600;">
+                                {% if e_phishing %}
+                                    <span class="badge-status badge-phishing">Phishing</span>
+                                {% else %}
+                                    <span class="badge-status badge-seguro">Seguro</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: var(--text-secondary, #94a3b8); margin-bottom: 30px;">Nenhuma análise registrada até o momento.</p>
+    {% endif %}
+
+    </div> <!-- FIM DA ABA HISTÓRICO DE ANÁLISES -->
+
+<!-- RELATOS DE ERROS ENVIADOS PELO CHATBOT -->
+ <div id="relatos" class="conteudo-aba" style="display: none;">
+<h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px;">
+    Relatos de Erros na Classificação
+</h3>
+
+<div style="overflow-x: auto; background: rgba(255, 255, 255, 0.02); border-radius: 10px; border: 1px solid var(--card-border, #334155); padding: 10px; margin-bottom: 30px;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 2px solid #334155; color: #38bdf8; font-size: 12px;">
+                <th style="padding: 10px;">Protocolo</th>
+                <th style="padding: 10px;">Usuário</th>
+                <th style="padding: 10px;">URL</th>
+                <th style="padding: 10px;">Tipo de Erro</th>
+                <th style="padding: 10px;">Data</th>
+                <th style="padding: 10px;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for relato in relatos %}
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px;">
+                <td style="padding: 10px;">#{{ relato['id'] }}</td>
+                <td style="padding: 10px;">{{ relato['usuario'] or 'Visitante' }}</td>
+                <td style="padding: 10px; word-break: break-all;">{{ relato['url'] }}</td>
+                <td style="padding: 10px;">
+                    {% if relato['tipo_erro'] == 'falso_positivo' %}
+                        Falso positivo
+                    {% else %}
+                        Falso negativo
+                    {% endif %}
+                </td>
+                <td style="padding: 10px;">{{ relato['data_hora'] }}</td>
+                <td style="padding: 10px; color: #facc15;">{{ relato['status'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="padding: 15px; color: #94a3b8; text-align: center;">
+                    Nenhum relato registrado até o momento.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+  
+    </div> <!-- FIM DA ABA RELATOS DE ERROS -->
+
+    <!-- LISTA DE USUÁRIOS CADASTRADOS -->
+    <div id="usuarios" class="conteudo-aba" style="display: none;">
+    <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px;">Usuários Registrados</h3>
+    
+    <div style="overflow-x: auto; background: rgba(255, 255, 255, 0.02); border-radius: 10px; border: 1px solid var(--card-border, #334155); padding: 10px; margin-bottom: 40px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--card-border, #334155); color: var(--accent-cyan, #38bdf8); font-size: 12px;">
+                    <th style="padding: 10px;">ID</th>
+                    <th style="padding: 10px;">Nome de Usuário</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                    {% set id_u = u[0] if u is sequence and u|length > 0 else loop.index %}
+                    {% set nome_u = u[1] if u is sequence and u|length > 1 else (u[0] if u is sequence else u) %}
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 12px;">
+                        <td style="padding: 10px; color: var(--text-secondary, #94a3b8);">#{{ id_u }}</td>
+                        <td style="padding: 10px; color: #ffffff; font-weight: 600;">{{ nome_u }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+
+</div> <!-- FIM DA ABA USUÁRIOS -->
+
+</div>
+
+<div style="height: 60px;"></div>
+
+<footer>
+        <p style="margin: 0; font-weight: 500; color: #94a3b8; text-align: center; font-size: 12px;">
+        PHISHGUARD - Painel de Administração Interno
+    </p>
+</footer>
+
+<script>    
+function mostrarAbaAdmin(nomeAba, botao) {
+    // Esconde todas as seções do painel
+    document.querySelectorAll('.conteudo-aba').forEach(aba => {
+        aba.style.display = 'none';
+    });
+
+    // Remove o destaque dos botões
+    document.querySelectorAll('.aba-admin').forEach(aba => {
+        aba.classList.remove('ativa');
+    });
+
+    // Mostra a seção escolhida
+    const secao = document.getElementById(nomeAba);
+
+    if (secao) {
+        secao.style.display = 'block';
+    }
+
+    // Destaca o botão selecionado
+    botao.classList.add('ativa');
+}
+
+// Calcula as porcentagens automaticamente no navegador usando os valores dos cards
+document.addEventListener("DOMContentLoaded", function() {
+    const elAnalises = document.getElementById("valAnalises");
+    const elPerigosos = document.getElementById("valPerigosos");
+
+    if (elAnalises && elPerigosos) {
+        let totAnalises = parseInt(elAnalises.textContent.trim()) || 0;
+        let totPerigosos = parseInt(elPerigosos.textContent.trim()) || 0;
+        let totSeguras = Math.max(0, totAnalises - totPerigosos);
+
+        let percPhish = totAnalises > 0 ? ((totPerigosos / totAnalises) * 100).toFixed(1) : "0.0";
+        let percSeg = totAnalises > 0 ? ((totSeguras / totAnalises) * 100).toFixed(1) : "0.0";
+
+        document.getElementById("txtPercPhishing").textContent = percPhish + "%";
+        document.getElementById("barPercPhishing").style.width = percPhish + "%";
+
+        document.getElementById("txtPercSeguras").textContent = percSeg + "%";
+        document.getElementById("barPercSeguras").style.width = percSeg + "%";
+    }
+});
+
+// Filtro estilo Excel
+function aplicarFiltroExcel() {
+    const usuarioSel = document.getElementById('filtroUsuario').value.toLowerCase().trim();
+    const resultadoSel = document.getElementById('filtroResultado').value.toLowerCase().trim();
+    const buscaTexto = document.getElementById('filtroBusca').value.toLowerCase().trim();
+    const linhas = document.querySelectorAll('.linha-log');
+
+    linhas.forEach(linha => {
+        const uVal = (linha.getAttribute('data-usuario') || '').toLowerCase().trim();
+        const rVal = (linha.getAttribute('data-resultado') || '').toLowerCase().trim();
+        const urlVal = (linha.getAttribute('data-url') || '').toLowerCase().trim();
+        const tLinha = linha.textContent.toLowerCase().trim();
+
+        const combinaUsuario = !usuarioSel || uVal === usuarioSel;
+        const combinaResultado = !resultadoSel || rVal.includes(resultadoSel);
+        const combinaTexto = !buscaTexto || urlVal.includes(buscaTexto) || tLinha.includes(buscaTexto);
+
+        if (combinaUsuario && combinaResultado && combinaTexto) {
+            linha.classList.remove('esconder-linha');
+        } else {
+            linha.classList.add('esconder-linha');
+        }
+    });
+}
+</script>
+
+</body>
+</html>

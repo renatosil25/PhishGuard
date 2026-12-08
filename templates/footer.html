@@ -1,0 +1,671 @@
+<!-- ================= RODAPÉ INSTITUCIONAL (FOOTER) ================= -->
+<style>
+    .site-footer {
+        background-color: #0f172a;
+        color: #94a3b8;
+        border-top: 1px solid #334155;
+        padding: 48px 20px 28px 20px;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        margin-top: 30px;
+    }
+
+    .footer-container {
+       max-width: 1050px;
+       margin: 0 auto;
+       display: grid;
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+       gap: 45px;
+       text-align: left;
+    }
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+    .footer-col h5 {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 14px 0;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #0284c7;
+        display: inline-block;
+        letter-spacing: 0.3px;
+    }
+
+    .footer-col p {
+        line-height: 1.6;
+        margin: 0 0 12px 0;
+        color: #cbd5e1;
+    }
+
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+        color: #cbd5e1;
+        text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+        color: #38bdf8;
+        transform: translateX(3px);
+    }
+
+    .footer-bottom {
+        width: 100%;
+        margin: 24px auto 0 auto;
+        padding-top: 16px;
+        border-top: 1px solid #1e293b;
+        text-align: center;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    /* Modal Informativo */
+    .footer-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(6px);
+        z-index: 99999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .footer-modal-content {
+        background-color: #1e293b;
+        border: 1px solid #475569;
+        border-radius: 12px;
+        max-width: 520px;
+        width: 100%;
+        padding: 24px;
+        color: #e2e8f0;
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.6);
+        animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .footer-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #334155;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .footer-modal-header h4 {
+        margin: 0;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .footer-modal-close {
+        background-color: #334155;
+        border: 1px solid #64748b;
+        color: #ffffff;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.2s ease;
+    }
+
+    .footer-modal-close:hover {
+        color: #ffffff;
+        background-color: #ef4444;
+        border-color: #f87171;
+        transform: scale(1.05);
+    }
+
+    .footer-btn-external {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 16px;
+        background-color: #0284c7;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 12px;
+        transition: background-color 0.2s;
+    }
+
+    .footer-btn-external:hover {
+        background-color: #0369a1;
+        color: #ffffff;
+    }
+    
+/* VISUAL MODERNO DAS JANELAS INFORMATIVAS */
+
+.footer-modal-content {
+    background: #111c2e;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 18px;
+    max-width: 560px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.footer-modal-header {
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.footer-modal-header h4 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.footer-modal-close {
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    box-shadow: none;
+}
+
+.footer-modal-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    transform: none;
+    box-shadow: none;
+}
+
+#footerModalBody {
+    font-size: 14px !important;
+    line-height: 1.9 !important;
+    color: #cbd5e1 !important;
+}
+
+#footerModalBody strong {
+    color: #f8fafc;
+}
+
+.footer-btn-external {
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 20px;
+    background: #0284c7;
+}
+
+.footer-btn-external:hover {
+    background: #0369a1;
+}
+
+/* =========================================
+   GUIA DE NAVEGAÇÃO SEGURA
+========================================= */
+
+.guia-introducao {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+.guia-card {
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-left: 3px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    transition: background 0.2s ease;
+}
+
+.guia-card:hover {
+    background: rgba(51, 65, 85, 0.75);
+}
+
+.guia-card h3 {
+    color: #f1f5f9;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.guia-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Ajuste para telas menores */
+.footer-modal-content {
+    width: 100%;
+    max-width: 850px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .footer-modal-content {
+        max-width: 100%;
+        padding: 22px;
+    }
+}
+/* CARDS EDUCATIVOS EM DUAS COLUNAS */
+
+#footerModalBody:has(.guia-card) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#footerModalBody .guia-introducao {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+}
+
+#footerModalBody .guia-card {
+    margin-bottom: 0;
+}
+
+/* NO CELULAR, MANTER UMA COLUNA */
+
+@media (max-width: 600px) {
+    #footerModalBody:has(.guia-card) {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- Coluna 1: Missão de Segurança -->
+        <div class="footer-col">
+            <h5>Missão de Segurança</h5>
+            <p>Solução dedicada à verificação imediata de links suspeitos, protegendo usuários contra fraudes e roubo de dados.</p>
+            <ul>
+                <li><a href="javascript:void(0);" onclick="abrirModalFooter('missao')">Conhecer nossa missão</a></li>
+            </ul>
+        </div>
+
+        <!-- Coluna 2: Conscientização -->
+        <div class="footer-col">
+            <h5>Conscientização</h5>
+            <ul>
+                <li><a href="javascript:void(0);" onclick="abrirModalFooter('praticas')">Boas Práticas de Cibersegurança</a></li>
+                <li><a href="javascript:void(0);" onclick="abrirModalFooter('glossario')">Tipos de Golpes Digitais</a></li>
+                <li><a href="javascript:void(0);" onclick="abrirModalFooter('falso_positivo')">Reportar Falso Positivo</a></li>
+                <li><a href="javascript:void(0);" onclick="abrirModalFooter('certbr')">Denúncias Oficiais (CERT.br)</a></li>
+            </ul>
+        </div>
+
+        <!-- Coluna 3: Transparência e Suporte -->
+        <div class="footer-col">
+            <h5>Transparência</h5>
+            <ul>
+                <li><a href="javascript:void(0);" onclick="abrirModalFooter('privacidade')">Termos de Uso e Privacidade</a></li>
+                <li><a href="javascript:void(0);" onclick="toggleChat()">Assistente de Suporte Virtual</a></li>
+                <li><a href="javascript:void(0);" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Analisar Nova URL</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 PhishGuard — Plataforma de Segurança e Inteligência Cibernética | Todos os direitos reservados.
+    </div>
+</footer>
+
+<!-- Modal Informativo -->
+<div class="footer-modal" id="footerModal" onclick="fecharModalAoClicarFora(event)">
+    <div class="footer-modal-content">
+        <div class="footer-modal-header">
+            <h4 id="footerModalTitle">Título</h4>
+            <button class="footer-modal-close" onclick="fecharModalFooter()" title="Fechar Janela">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div id="footerModalBody" style="font-size: 13px; line-height: 1.6; color: #cbd5e1;">
+            Conteúdo...
+        </div>
+    </div>
+</div>
+
+<script>
+    function abrirModalFooter(tipo) {
+        var modal = document.getElementById('footerModal');
+        var title = document.getElementById('footerModalTitle');
+        var body = document.getElementById('footerModalBody');
+
+        if (!modal || !title || !body) return;
+
+if (tipo === 'missao') {
+    title.innerText = 'Nossa Missão de Segurança';
+
+    body.innerHTML = `
+        <p class="guia-introducao">
+            O PhishGuard foi desenvolvido com o propósito de
+            contribuir para uma navegação mais segura,
+            auxiliando usuários na identificação de
+            possíveis ameaças digitais.
+        </p>
+
+        <div class="guia-card">
+            <h3>01 — Nosso Propósito</h3>
+            <p>
+                Facilitar a identificação de links suspeitos
+                e conscientizar os usuários sobre os riscos
+                de golpes digitais, especialmente o phishing.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>02 — Nossa Tecnologia</h3>
+            <p>
+                Combinamos Machine Learning, análise de
+                características das URLs, regras de segurança
+                e consultas ao VirusTotal para identificar
+                possíveis ameaças.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>03 — Nosso Compromisso</h3>
+            <p>
+                Oferecer resultados claros e explicativos,
+                permitindo que os usuários compreendam
+                os principais motivos de cada classificação.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>04 — Segurança e Conscientização</h3>
+            <p>
+                Incentivar boas práticas de segurança digital
+                e ajudar os usuários a reconhecer situações
+                que possam comprometer suas informações.
+            </p>
+        </div>
+    `;
+} else if (tipo === 'praticas') {
+        title.innerText = 'Boas Práticas de Cibersegurança';
+    body.innerHTML = `
+        <p class="guia-introducao">
+            Conheça algumas medidas essenciais para proteger
+            suas informações e reconhecer tentativas de fraude.
+        </p>
+
+        <div class="guia-card">
+            <h3>01 — Atenção às mensagens recebidas</h3>
+            <p>
+                Desconfie de mensagens que exigem ações imediatas,
+                solicitam dados pessoais ou apresentam ofertas
+                boas demais para serem verdade.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>02 — Confira o endereço do site</h3>
+            <p>
+                Antes de acessar um link, verifique o domínio.
+                Endereços que imitam marcas conhecidas podem
+                indicar tentativas de phishing.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>03 — Proteja suas contas</h3>
+            <p>
+                Utilize senhas fortes e diferentes para cada serviço.
+                Sempre que possível, ative a autenticação
+                em duas etapas.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>04 — Mantenha seus dados protegidos</h3>
+            <p>
+                Nunca compartilhe senhas ou códigos de verificação
+                recebidos por SMS, e-mail ou aplicativos de mensagens.
+            </p>
+        </div>
+    `;
+} else if (tipo === 'glossario') {
+    title.innerText = 'Tipos de Golpes Digitais';
+
+    body.innerHTML = `
+        <p class="guia-introducao">
+            Conheça os principais tipos de golpes digitais
+            e entenda como eles são utilizados para enganar usuários.
+        </p>
+
+        <div class="guia-card">
+            <h3>01 — Phishing</h3>
+            <p>
+                Golpe que utiliza mensagens, links ou páginas falsas
+                para induzir o usuário a fornecer informações
+                confidenciais, como senhas e dados bancários.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>02 — Smishing</h3>
+            <p>
+                Modalidade de phishing realizada por mensagens SMS,
+                geralmente contendo links fraudulentos ou solicitações
+                de informações pessoais.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>03 — Vishing</h3>
+            <p>
+                Golpe realizado por chamadas telefônicas ou de voz,
+                nas quais criminosos se passam por instituições
+                confiáveis para obter dados ou induzir ações fraudulentas.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>04 — Spear Phishing</h3>
+            <p>
+                Ataque de phishing direcionado a uma pessoa ou
+                organização específica, utilizando informações
+                personalizadas para tornar a fraude mais convincente.
+            </p>
+        </div>
+    `;
+        } else if (tipo === 'falso_positivo') {
+            title.innerText = 'Reportar Erro na Análise';
+
+            body.innerHTML = `
+                <p class="guia-introducao">
+                    O PhishGuard utiliza Machine Learning, regras de
+                    segurança e consultas externas para identificar
+                    possíveis ameaças. Entretanto, classificações
+                    incorretas podem acontecer.
+                </p>
+
+                <div class="guia-card">
+                    <h3>01 — Identificou uma classificação incorreta?</h3>
+                    <p>
+                        Uma URL segura pode ser identificada como
+                        suspeita, ou uma URL perigosa pode não
+                        apresentar alertas durante a análise.
+                    </p>
+                </div>
+
+                <div class="guia-card">
+                    <h3>02 — Utilize o assistente virtual</h3>
+                    <p>
+                        Acesse o suporte do PhishGuard no canto da
+                        tela e selecione a opção de reportar um
+                        erro na análise.
+                    </p>
+                </div>
+
+                <div class="guia-card">
+                    <h3>03 — Informe os detalhes</h3>
+                    <p>
+                        Envie a URL analisada e indique qual
+                        classificação você considera incorreta.
+                        Essas informações ajudam na avaliação
+                        dos relatos.
+                    </p>
+                </div>
+            `;
+
+        } else if (tipo === 'certbr') {
+            title.innerText = 'Denúncias de Golpes Digitais';
+
+            body.innerHTML = `
+                <p class="guia-introducao">
+                    Identificou uma tentativa de phishing ou outro
+                    incidente de segurança? Conheça algumas orientações
+                    para agir e comunicar o problema.
+                </p>
+
+                <div class="guia-card">
+                    <h3>01 — Evite interagir com o link</h3>
+                    <p>
+                        Não informe senhas, dados bancários ou códigos
+                        de verificação em páginas suspeitas.
+                    </p>
+                </div>
+
+                <div class="guia-card">
+                    <h3>02 — Reúna informações</h3>
+                    <p>
+                        Guarde o endereço suspeito, a data da ocorrência
+                        e outras evidências relevantes, evitando
+                        divulgar informações pessoais desnecessárias.
+                    </p>
+                </div>
+
+                <div class="guia-card">
+                    <h3>03 — Conheça o CERT.br</h3>
+                    <p>
+                        O CERT.br é o Centro de Estudos, Resposta e
+                        Tratamento de Incidentes de Segurança no Brasil,
+                        responsável por apoiar o tratamento de
+                        incidentes relacionados às redes brasileiras.
+                    </p>
+                </div>
+
+                <div class="guia-card">
+                    <h3>04 — Comunique o incidente</h3>
+                    <p>
+                        Consulte as orientações oficiais do CERT.br
+                        para saber como encaminhar uma notificação
+                        de incidente de segurança.
+                    </p>
+                </div>
+
+                <a href="https://cert.br/report/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="footer-btn-external">
+                    Acessar orientações do CERT.br &rarr;
+                </a>
+            `;
+
+        } else if (tipo === 'privacidade') {
+    title.innerText = 'Termos de Uso e Privacidade';
+
+    body.innerHTML = `
+        <p class="guia-introducao">
+            O PhishGuard busca oferecer uma experiência
+            transparente, respeitando a privacidade dos usuários
+            e informando sobre o funcionamento da plataforma.
+        </p>
+
+        <div class="guia-card">
+            <h3>01 — Finalidade da Plataforma</h3>
+            <p>
+                O PhishGuard é uma ferramenta educativa e preventiva,
+                desenvolvida para auxiliar na identificação de
+                URLs potencialmente maliciosas.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>02 — Dados e Histórico</h3>
+            <p>
+                Usuários cadastrados podem ter suas análises
+                registradas em um histórico vinculado à conta.
+                A plataforma também armazena informações
+                necessárias ao cadastro e à autenticação.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>03 — Verificações Externas</h3>
+            <p>
+                As URLs analisadas podem ser encaminhadas ao
+                VirusTotal, serviço externo utilizado para
+                consultar indicadores de segurança e reputação.
+            </p>
+        </div>
+
+        <div class="guia-card">
+            <h3>04 — Limitações das Análises</h3>
+            <p>
+                Os resultados são produzidos por técnicas de
+                Machine Learning e regras de segurança.
+                As classificações podem apresentar erros e
+                não garantem a segurança absoluta dos links.
+            </p>
+        </div>
+    `;
+}
+        modal.style.display = 'flex';
+    }
+
+    function fecharModalFooter() {
+        var modal = document.getElementById('footerModal');
+        if (modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    function fecharModalAoClicarFora(event) {
+        var modal = document.getElementById('footerModal');
+        if (event.target === modal) {
+            fecharModalFooter();
+        }
+    }
+</script>
+<!-- ================= FIM DO RODAPÉ ================= -->

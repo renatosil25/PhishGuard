@@ -1,0 +1,999 @@
+/* ==========================================================
+   PHISHGUARD - ESTILO LIMPO COM CAIXAS GLOW & LOGO
+   ========================================================== */
+
+:root {
+    --bg-dark: #0a0e1a;
+    --card-bg: rgba(15, 23, 42, 0.85);
+    --card-border: rgba(56, 189, 248, 0.2);
+    --card-border-hover: rgba(56, 189, 248, 0.45);
+    --accent-cyan: #38bdf8;
+    --accent-blue: #0284c7;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --danger-red: #ef4444;
+    --success-green: #22c55e;
+    --shadow-glow: 0 8px 30px -5px rgba(56, 189, 248, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOPBAR SUPERIOR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    background: rgba(10, 14, 26, 0.95);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-logo .logo-icon {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+.brand-logo .logo-text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+}
+
+/* BADGE DE PERFIL NOVO */
+.profile-container {
+    position: relative;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--card-border);
+    padding: 5px 14px 5px 6px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-badge:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(30, 41, 59, 0.95);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+}
+
+.user-avatar-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.user-name-label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-arrow {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 44px;
+    background: rgba(15, 23, 42, 0.98);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 6px 0;
+    min-width: 170px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    z-index: 1001;
+}
+
+.profile-container:hover .profile-menu {
+    display: block;
+}
+
+.profile-menu p {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.15s;
+    margin: 0;
+}
+
+.profile-menu p:hover {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-cyan);
+}
+
+/* CABEÇALHO DA PÁGINA */
+header {
+    text-align: center;
+    padding: 40px 20px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* CONTAINER PRINCIPAL (CAIXA COM SOMBRA AZUL) */
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.container:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.2);
+}
+
+.sub {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* FORMULÁRIO E INPUTS */
+form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+input[type="text"], input[type="password"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 18px;
+    background: rgba(10, 14, 26, 0.9);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+button {
+    padding: 14px 26px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+}
+
+/* TÍTULO DA SEÇÃO EDUCATIVA */
+
+.info-heading {
+    width: 92%;
+    max-width: 1200px;
+    margin: 45px auto 20px;
+    text-align: center;
+}
+
+.info-heading h2 {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.info-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .info-heading {
+        margin-top: 30px;
+        padding: 0 10px;
+    }
+
+    .info-heading h2 {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   CARDS EDUCATIVOS - PHISHGUARD
+========================================= */
+
+.info-section {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto 60px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+
+    padding: 28px 25px;
+    min-height: 190px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-cyan);
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.info-card h3 {
+    color: var(--accent-cyan);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+
+.info-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .info-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .info-section {
+        width: 92%;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 35px auto 50px;
+    }
+
+    .info-card {
+        min-height: auto;
+        padding: 22px;
+    }
+
+    .info-card h3 {
+        font-size: 16px;
+    }
+
+    .info-card p {
+        font-size: 13px;
+    }
+}
+
+/* RODAPÉ LIMPO */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--card-border);
+    margin-top: auto;
+    background: linear-gradient(110deg, #0d1422, #0b1220);
+}
+
+/* MODAIS DE LOGIN E CADASTRO */
+.login-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.login-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 32px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 380px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-box .fechar {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.login-box .fechar:hover {
+    color: var(--danger-red);
+}
+/* CENTRAL DE ANÁLISE */
+
+.analysis-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.analysis-label {
+    display: inline-block;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.analysis-heading h2 {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.analysis-heading .sub {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+/* ESPAÇAMENTO DA ÁREA DE ANÁLISE */
+
+header {
+    padding-bottom: 30px;
+}
+
+.container {
+    margin-top: 35px;
+}
+.container {
+    max-width: 850px;
+    padding: 50px 30px;
+}
+.container {
+    padding: 38px 30px;
+}
+
+.container .sub {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   PHISHGUARD - ATALHOS INTERATIVOS
+   ========================================== */
+
+.atalhos-laterais {
+    position: relative;
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+/* Mantém a caixa central com sua largura original */
+.atalhos-laterais > .container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0;
+}
+
+/* Colunas laterais */
+.atalhos-coluna {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 230px;
+}
+
+.atalhos-esquerda {
+    right: calc(100% + 28px);
+}
+
+.atalhos-direita {
+    left: calc(100% + 28px);
+}
+
+/* Cards clicáveis */
+.atalho-card {
+    position: relative;
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(18, 38, 62, 0.98),
+        rgba(10, 19, 35, 0.98)
+    );
+
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+/* Indicador de interação */
+.atalho-card::after {
+    content: "ABRIR  ↗";
+    position: absolute;
+    right: 12px;
+    top: 12px;
+
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+
+    padding: 4px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+/* Títulos */
+.atalho-card h3 {
+    color: #f8fafc;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 12px 0 10px;
+}
+
+/* Descrições */
+.atalho-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Efeito ao passar o mouse */
+.atalho-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+
+    background: linear-gradient(
+        145deg,
+        rgba(20, 53, 82, 0.98),
+        rgba(12, 28, 48, 0.98)
+    );
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        0 0 28px rgba(56, 189, 248, 0.22);
+}
+
+.atalho-card:hover h3 {
+    color: #38bdf8;
+}
+
+.atalho-card:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 4px;
+}
+
+/* Telas menores */
+@media (max-width: 1450px) {
+    .atalhos-coluna {
+        position: static;
+        transform: none;
+        width: 100%;
+        flex-direction: row;
+        margin-top: 20px;
+    }
+
+    .atalho-card {
+        flex: 1;
+    }
+
+    .atalhos-laterais {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .atalhos-laterais > .container {
+        order: 0;
+    }
+
+    .atalhos-esquerda {
+        order: 1;
+    }
+
+    .atalhos-direita {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .atalhos-coluna {
+        flex-direction: column;
+    }
+
+    .atalho-card {
+        width: 100%;
+    }
+}
+
+/* VISUAL COMPACTO DOS ATALHOS LATERAIS */
+
+.atalho-card {
+    min-height: 78px;
+    padding: 18px 20px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 12px;
+    box-shadow: none;
+    background: rgba(15, 23, 42, 0.65);
+}
+
+.atalho-card::after {
+    content: "↗";
+    position: static;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+.atalho-card h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.atalho-card svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.atalho-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.12);
+}
+
+/* MAIS ESPAÇO NA CAIXA CENTRAL */
+
+
+.atalhos-laterais > .container {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.info-section {
+    margin-top: 20px;
+}
+/* ESPAÇAMENTO DOS CARDS EDUCATIVOS NO CELULAR */
+
+@media (max-width: 600px) {
+    .info-section {
+        margin-top: 20px;
+    }
+}
+/* RESPONSIVIDADE - CAIXA DE ANÁLISE */
+
+@media (max-width: 600px) {
+
+    .atalhos-laterais {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .atalhos-laterais > .container {
+        width: 100%;
+        padding: 25px 18px;
+    }
+
+    .container form {
+        flex-direction: column;
+    }
+
+    .container form input[type="text"] {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+    }
+
+    .container form button {
+        width: 100%;
+    }
+
+}
+/* ESPAÇAMENTO DA PÁGINA INICIAL NO CELULAR */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 15px 10px;
+    }
+
+    header h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .atalhos-laterais {
+        margin-top: 15px;
+    }
+
+}
+/* CARDS DE ATALHOS NO CELULAR */
+
+@media (max-width: 600px) {
+
+    .atalho-card {
+        min-height: 65px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .atalho-card h3 {
+        font-size: 14px;
+    }
+
+    .atalhos-coluna {
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+}
+/* BOTÃO DE LOGIN COM GOOGLE */
+.google-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: #ffffff;
+    color: #202124;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.google-login-btn:hover {
+    background: #f1f3f4;
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+/* ÍCONE DO GOOGLE */
+.google-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+/* =========================================
+   MENSAGEM DE BOAS-VINDAS - PHISHGUARD
+========================================= */
+
+.boas-vindas-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.boas-vindas-card {
+    width: 100%;
+    max-width: 500px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #0f172a, #111c30);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+}
+
+.boas-vindas-icone {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boas-vindas-icone span {
+    font-size: 30px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.boas-vindas-etiqueta {
+    display: block;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.boas-vindas-card h2 {
+    color: #ffffff;
+    font-size: 26px;
+    margin: 0 0 12px;
+}
+
+.boas-vindas-descricao {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.boas-vindas-recursos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.boas-vindas-recurso {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+    padding: 15px 18px;
+}
+
+.boas-vindas-recurso h3 {
+    color: #e2e8f0;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.boas-vindas-recurso p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.boas-vindas-card button {
+    width: 100%;
+    background: #0284c7;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boas-vindas-card button:hover {
+    background: #0369a1;
+}
+
+.boas-vindas-aviso {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 16px 0 0;
+}
+
+@media (max-width: 480px) {
+    .boas-vindas-card {
+        padding: 24px 20px;
+    }
+
+    .boas-vindas-card h2 {
+        font-size: 22px;
+    }
+
+    .boas-vindas-etiqueta {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+/* =========================================
+   SEPARADOR DA SEÇÃO EDUCATIVA
+========================================= */
+
+.info-separador {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto 0px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.info-separador::before,
+.info-separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(56, 189, 248, 0.35),
+        transparent
+    );
+}
+
+.info-separador span {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .info-separador {
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .info-separador span {
+        font-size: 12px;
+    }
+}
+/* EXEMPLO DE URL ABAIXO DA ANÁLISE */
+
+.url-exemplo {
+    color: #64748b;
+    font-size: 12px;
+    text-align: left;
+    margin: 12px 0 0;
+    padding-left: 4px;
+    line-height: 1.5;
+}
